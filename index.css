@@ -1,0 +1,427 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+@import "tailwindcss";
+
+:root {
+	color-scheme: light dark;
+	--color-primary: #e6e7ee;
+	--color-primary-dark: #0a0a0f;
+	--color-surface: #fafafa;
+	--color-surface-elevated: #ffffff;
+	--color-text-primary: #111827;
+	--color-text-secondary: #4b5563;
+	--color-border: #e5e7eb;
+	--color-border-hover: #d1d5db;
+	--color-accent: #00b189;
+	--color-accent-hover: #00b189;
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+	--color-surface: #0f0f23;
+	--color-surface-elevated: #1a1a2e;
+	--color-text-primary: #f9fafb;
+	--color-text-secondary: #d1d5db;
+	--color-border: #374151;
+	--color-border-hover: #4b5563;
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+	--shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+	--shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+}
+
+/* Base */
+body {
+	font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+	background: var(--color-surface);
+	color: var(--color-text-primary);
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 64rem;
+	text-align: center;
+	font-size: 3rem;
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	color: var(--color-text-primary);
+	transition: color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+	h1 {
+		font-size: 64px;
+		line-height: 76px;
+	}
+}
+
+h2 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--color-text-primary);
+	transition: color 0.3s ease;
+}
+
+p {
+	color: var(--color-text-secondary);
+	transition: color 0.3s ease;
+}
+
+main {
+	min-height: 100vh;
+	position: relative;
+}
+
+header img {
+	width: 100%;
+	max-width: 32rem;
+	height: auto;
+	object-fit: contain;
+	margin-left: auto;
+	margin-right: auto;
+	filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+}
+
+/* Background pattern - Enhanced for light mode */
+.pattern {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background:
+		radial-gradient(1000px 400px at 10% -10%, #e6e7ee, transparent 60%),
+		radial-gradient(800px 320px at 90% 10%, #e6e7ee, transparent 60%),
+		radial-gradient(600px 240px at 50% 110%, #e6e7ee, transparent 60%),
+		linear-gradient(135deg, #e6e7ee 0%, #e6e7ee 25%, #e6e7ee 50%, #e6e7ee 75%, #e6e7ee 100%);
+	transition: background 0.3s ease;
+}
+
+:root.dark .pattern {
+	background:
+		radial-gradient(1000px 400px at 10% -10%, rgba(168, 85, 247, 0.35), transparent 60%),
+		radial-gradient(800px 320px at 90% 10%, rgba(34, 211, 238, 0.28), transparent 60%),
+		radial-gradient(600px 240px at 50% 110%, rgba(236, 72, 153, 0.28), transparent 60%),
+		linear-gradient(180deg, #09090f 0%, #0b0b13 40%, #0a0a12 100%);
+	filter: saturate(120%);
+}
+
+/* Layout wrapper */
+.wrapper {
+	padding-left: 1.25rem;
+	padding-right: 1.25rem;
+	padding-top: 3rem;
+	padding-bottom: 3rem;
+	max-width: 80rem; /* 1280px */
+	margin-left: auto;
+	margin-right: auto;
+	position: relative;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+}
+
+/* Gradient text utility */
+.text-gradient {
+	background-image: linear-gradient(90deg, #00b189, #00b189, #00b189);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	color: transparent;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 1;
+	line-clamp: 1;
+}
+
+.line-clamp-2 {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+
+.line-clamp-3 {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+}
+
+/* Enhanced light mode card styles */
+.card-light {
+	background: var(--color-surface-elevated);
+	border: 1px solid var(--color-border);
+	box-shadow: var(--shadow-sm);
+	transition: all 0.3s ease;
+}
+
+.card-light:hover {
+	border-color: var(--color-border-hover);
+	box-shadow: var(--shadow-lg);
+	transform: translateY(-2px);
+}
+
+/* Enhanced button styles for light mode */
+.btn-primary-light {
+	background: var(--color-accent);
+	color: white;
+	border: 1px solid var(--color-accent);
+	box-shadow: var(--shadow-sm);
+	transition: all 0.2s ease;
+}
+
+.btn-primary-light:hover {
+	background: var(--color-accent-hover);
+	border-color: var(--color-accent-hover);
+	box-shadow: var(--shadow-md);
+	transform: translateY(-1px);
+}
+
+/* Enhanced input styles for light mode */
+.input-light {
+	background: var(--color-surface-elevated);
+	border: 1px solid var(--color-border);
+	color: var(--color-text-primary);
+	box-shadow: var(--shadow-sm);
+	transition: all 0.2s ease;
+}
+
+.input-light:focus {
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px #00b189;
+}
+
+/* Enhanced navigation styles */
+.nav-link-light {
+	color: var(--color-text-secondary);
+	background: transparent;
+	border: 1px solid transparent;
+	transition: all 0.2s ease;
+}
+
+.nav-link-light:hover {
+	color: var(--color-text-primary);
+	background: rgba(139, 92, 246, 0.05);
+	border-color: var(--color-border);
+}
+/*home */
+.nav-link-light.active {
+	color: var(--color-accent);
+	background: rgba(139, 92, 246, 0.1);
+	border-color: var(--color-accent);
+}
+
+/* Improved light mode shadows and depth */
+.light-elevation-1 {
+	box-shadow: 0 1px 3px 0 #00b189;
+}
+
+.light-elevation-2 {
+	box-shadow: 0 4px 6px -1px #00b189;
+}
+
+.light-elevation-3 {
+	box-shadow: 0 10px 15px -3px #00b189;
+}
+
+/* Enhanced light mode form elements */
+.form-light {
+	background: white;
+	border: 1px solid var(--color-border);
+	border-radius: 0.5rem;
+	box-shadow: var(--shadow-sm);
+	transition: all 0.2s ease;
+}
+
+.form-light:focus-within {
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px #00b189, var(--shadow-md);
+}
+
+/* Light mode specific improvements */
+@media (prefers-color-scheme: light) {
+	.card-light {
+		backdrop-filter: blur(8px);
+	}
+	
+	.nav-link-light:hover {
+		background: #00b189;
+	}
+	
+	.btn-primary-light {
+		box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+	}
+	
+	.btn-primary-light:hover {
+		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	}
+}
+
+/* Enhanced focus states for accessibility */
+*:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input, select, textarea {
+	transition: all 0.2s ease;
+}
+
+/* Additional light mode enhancements */
+.light-mode-enhancements {
+	--card-bg: rgba(255, 255, 255, 0.9);
+	--card-border: rgba(229, 231, 235, 0.8);
+	--card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+	--card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Improved light mode button states */
+.btn-light {
+	background: white;
+	color: var(--color-text-primary);
+	border: 1px solid var(--color-border);
+	box-shadow: var(--shadow-sm);
+	transition: all 0.2s ease;
+}
+
+.btn-light:hover {
+	background: var(--color-surface);
+	border-color: var(--color-border-hover);
+	box-shadow: var(--shadow-md);
+	transform: translateY(-1px);
+}
+
+/* Search icon specific styles */
+.search-icon {
+	color: var(--color-text-secondary);
+	transition: color 0.2s ease;
+}
+
+.search-icon:hover {
+	color: var(--color-text-primary);
+}
+
+/* Ensure search icon is always visible */
+.search-input-container {
+	position: relative;
+}
+
+.search-input-container .search-icon {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 10;
+	pointer-events: none;
+}
+
+
+/* Clear button (X icon) specific styles */
+.clear-button {
+	color: #4b5563; /* gray-600 */
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.clear-button:hover {
+	color: #dc2626; /* red-600 */
+	transform: scale(1.1);
+}
+
+/* Dark mode clear button */
+.dark .clear-button {
+	color: #d1d5db; /* gray-300 */
+}
+
+.dark .clear-button:hover {
+	color: #ffffff; /* white */
+}
+
+/* Filter buttons specific styles */
+.filter-container {
+	background: rgba(229, 231, 235, 0.8); /* gray-200/80 */
+	border: 1px solid rgba(209, 213, 219, 0.6); /* gray-300/60 */
+	border-radius: 9999px;
+	box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.dark .filter-container {
+	background: #00b189;
+	border: 1px solid #00b189;
+}
+
+.filter-button {
+	color: #1f2937; /* gray-800 */
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.filter-button:hover {
+	background: rgba(209, 213, 219, 0.6); /* gray-300/60 */
+	color: #111827; /* gray-900 */
+}
+
+.filter-button.active {
+	background: #00b189; /* purple-600 */
+	color: white;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.dark .filter-button {
+	color: #e2e8f0; /* slate-200 */
+}
+
+.dark .filter-button:hover {
+	background: rgba(255, 255, 255, 0.05);
+	color: white;
+}
+
+.dark .filter-button.active {
+	background: rgba(255, 255, 255, 0.2);
+	color: white;
+}
+
+/* Movie card meta chips styling */
+.meta-chip {
+	background: #e5e7eb; /* gray-200 */
+	color: #1f2937; /* gray-800 */
+	border: 1px solid #d1d5db; /* gray-300 */
+	border-radius: 9999px;
+	font-size: 11px;
+	font-weight: 500;
+	padding: 2px 8px;
+	transition: all 0.2s ease;
+}
+
+.meta-chip:hover {
+	background: #d1d5db; /* gray-300 */
+	border-color: #9ca3af; /* gray-400 */
+	transform: translateY(-1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dark .meta-chip {
+	background: rgba(255, 255, 255, 0.2);
+	color: white;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .meta-chip:hover {
+	background: rgba(255, 255, 255, 0.3);
+	border-color: rgba(255, 255, 255, 0.2);
+}
