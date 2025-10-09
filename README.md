@@ -53,3 +53,5 @@ A modern React application that allows users to search and discover movies using
 - Vite
 - Tailwind CSS
 - OMDB API
+
+https://movies-atheeralfayez.netlify.app/  
